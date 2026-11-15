@@ -199,7 +199,8 @@ PRODUCT_PACKAGES += \
 
 # Overlays
 PRODUCT_PACKAGES += \
-    FrameworksRes
+    FrameworksRes \
+    SystemUIRes
 
 # NFC
 PRODUCT_PACKAGES += \
