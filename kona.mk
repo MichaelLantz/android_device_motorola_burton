@@ -304,6 +304,7 @@ PRODUCT_SOONG_NAMESPACES += \
     $(DEVICE_PATH)
 
 # Thermal
+$(call soong_config_set,qti_thermal,netlink,false)
 PRODUCT_PACKAGES += \
     android.hardware.thermal-service.qti
 
