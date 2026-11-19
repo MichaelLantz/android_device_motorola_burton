@@ -1,0 +1,7 @@
+# Audio
+vendor.audio.feature.battery_listener.enable=false
+vendor.audio.feature.dynamic_ecns.enable=false
+vendor.audio.feature.hdmi_edid.enable=false
+vendor.audio.feature.hdmi_passthrough.enable=false
+vendor.audio.feature.keep_alive.enable=false
+vendor.audio.feature.ssrec.enable=false
