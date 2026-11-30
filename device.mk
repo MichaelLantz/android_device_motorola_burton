@@ -8,27 +8,19 @@ DEVICE_PATH := device/motorola/burton
 TARGET_BOARD_PLATFORM := kona
 
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
-$(call inherit-product, $(SRC_TARGET_DIR)/product/aosp_base_telephony.mk)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 $(call inherit-product, frameworks/native/build/phone-xhdpi-6144-dalvik-heap.mk)
 
 $(call inherit-product-if-exists, vendor/motorola/burton/burton-vendor.mk)
 
 # QTI components
-TARGET_COMMON_QTI_COMPONENTS := \
-    alarm \
-    audio \
-    av \
-    bt \
-    display \
-    init \
-    media \
-    overlay \
-    perf \
-    telephony \
-    usb \
-    wfd \
-    wlan
+# NOTE: TARGET_COMMON_QTI_COMPONENTS is not used anywhere in LineageOS 23.2's
+# hardware/qcom-caf (verified), so the CLO-ROM component groups it pulled in
+# (alarm audio av bt display init media overlay perf telephony usb wfd wlan)
+# are replaced by Lineage's own mechanism + lineage-components.mk below.
+$(call inherit-product, hardware/qcom-caf/common/common.mk)
+$(call inherit-product, $(DEVICE_PATH)/lineage-components.mk)
 
 TARGET_FWK_SUPPORTS_FULL_VALUEADDS := true
 
@@ -302,3 +294,13 @@ PRODUCT_PACKAGES += \
     libwifi-hal-qcom \
     wpa_supplicant \
     wpa_supplicant.conf
+
+# Audio/media config copied from the old burton.mk
+PRODUCT_COPY_FILES += \
+    vendor/motorola/burton/proprietary/vendor/etc/audio_effects.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects.xml \
+    device/motorola/burton/configs/audio/audio_platform_info.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_platform_info.xml \
+    device/motorola/burton/configs/audio/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml \
+    device/motorola/burton/configs/audio/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/audio_policy_configuration.xml \
+    device/motorola/burton/configs/audio/mixer_paths.xml:$(TARGET_COPY_OUT_VENDOR)/etc/mixer_paths.xml \
+    device/motorola/burton/configs/media/media_profiles_V1_0.xml:$(TARGET_COPY_OUT_ODM)/etc/media_profiles_V1_0.xml \
+    device/motorola/burton/configs/media/media_profiles_vendor.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles_vendor.xml

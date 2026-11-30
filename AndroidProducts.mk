@@ -4,4 +4,4 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/burton.mk
+    $(LOCAL_DIR)/lineage_burton.mk

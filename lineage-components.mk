@@ -1,0 +1,68 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+# STAGED / UNVERIFIED.
+# Neoteric's tree got these from TARGET_COMMON_QTI_COMPONENTS (audio bt usb perf
+# telephony gnss ...). That variable does nothing in LineageOS 23.2, so the packages
+# below are copied from device/motorola/sm8250-common (lineage-23.2), limited to
+# generic CAF/Lineage modules, and excluding groups device.mk already covers
+# (display, health, thermal, lights, fingerprint).
+# A module that does not exist fails the build loudly: delete or replace it.
+# Not ported (needs burton-specific work): power HAL. sm8250-common uses
+# android.hardware.power-service.lineage-libperfmgr with a Moto ext lib + powerhint
+# configs that are NOT in this tree. Use vendor/qcom/opensource/power or add your own.
+
+# Audio
+PRODUCT_PACKAGES += \
+    audio.primary.kona \
+    audio.r_submix.default \
+    audio.usb.default \
+    sound_trigger.primary.kona \
+    android.hardware.soundtrigger@2.3-impl \
+    libaudio-resampler \
+    libqcomvoiceprocessing \
+    libsndmonitor
+
+# Bluetooth
+PRODUCT_PACKAGES += \
+    android.hardware.bluetooth.audio-impl \
+    vendor.qti.hardware.bluetooth_audio@2.1.vendor \
+    vendor.qti.hardware.btconfigstore@1.0.vendor \
+    vendor.qti.hardware.btconfigstore@2.0.vendor
+
+# USB
+PRODUCT_PACKAGES += \
+    android.hardware.usb-service.qti \
+    init.qcom.usb.rc \
+    init.qcom.usb.sh
+
+# Telephony / IMS
+PRODUCT_PACKAGES += \
+    ims-ext-common \
+    qti-telephony-hidl-wrapper \
+    qti-telephony-utils \
+    telephony-ext \
+    libqti_vndfwk_detect \
+    vndservicemanager
+
+# GNSS
+PRODUCT_PACKAGES += \
+    android.hardware.gnss@2.1-impl-qti \
+    android.hardware.gnss@2.1-service-qti \
+    libbatching \
+    libgeofencing \
+    libgnss \
+    libloc_socket
+
+# Perf client library used by CAF blobs
+PRODUCT_PACKAGES += \
+    libqti-perfd-client
+
+PRODUCT_SOONG_NAMESPACES += \
+    hardware/qcom-caf/sm8250 \
+    hardware/qcom-caf/wlan \
+    vendor/qcom/opensource/commonsys/display \
+    vendor/qcom/opensource/commonsys-intf/display \
+    vendor/qcom/opensource/dataservices \
+    vendor/qcom/opensource/display
