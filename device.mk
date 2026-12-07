@@ -271,7 +271,6 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     libbase_shim \
     libcomparetf2_shim \
-    libgui_buffer_shim_vendor \
     libtinyxml2-v34
 
 # Soong namespaces
