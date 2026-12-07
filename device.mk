@@ -157,7 +157,7 @@ PRODUCT_PACKAGES += \
 
 # Lights
 PRODUCT_PACKAGES += \
-    vendor.qti.hardware.lights.service
+    android.hardware.light-service.lineage
 
 # Media
 PRODUCT_PACKAGES += \
