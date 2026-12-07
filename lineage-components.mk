@@ -18,7 +18,6 @@ PRODUCT_PACKAGES += \
     audio.primary.kona \
     audio.r_submix.default \
     audio.usb.default \
-    sound_trigger.primary.kona \
     android.hardware.soundtrigger@2.3-impl \
     libaudio-resampler \
     libqcomvoiceprocessing \
