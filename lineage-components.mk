@@ -59,6 +59,8 @@ PRODUCT_PACKAGES += \
     libqti-perfd-client
 
 PRODUCT_SOONG_NAMESPACES += \
+    hardware/qcom-caf/common/libqti-perfd-client \
+    vendor/qcom/opensource/usb/etc \
     hardware/qcom-caf/sm8250 \
     hardware/qcom-caf/wlan \
     vendor/qcom/opensource/commonsys/display \
