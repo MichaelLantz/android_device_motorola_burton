@@ -94,11 +94,25 @@ PRODUCT_PACKAGES_DEBUG += \
 
 # Display
 BOARD_DISPLAY_HAL := hardware/qcom-caf/sm8250/display
-$(call inherit-product, hardware/qcom-caf/sm8250/display/config/display-product.mk)
 
 PRODUCT_PACKAGES += \
+    # display-product.mk is NOT inherited: it lists libdisplayconfig.vendor, which does not exist in
+# LineageOS 23.2. This is the explicit list used by device/motorola/sm8250-common (lineage-23.2).
+PRODUCT_PACKAGES += \
+    android.hardware.graphics.mapper@3.0-impl-qti-display \
+    android.hardware.graphics.mapper@4.0-impl-qti-display \
+    libdisplayconfig.qti \
+    libdisplayconfig.system.qti \
+    libqdMetaData \
+    libqdMetaData.system \
     vendor.display.config@1.15.vendor \
+    vendor.qti.hardware.display.allocator-service \
+    vendor.qti.hardware.display.composer-service \
+  ss vendor.qti.hardware.display.config-V5-ndk \
     vendor.qti.hardware.display.mapper@1.1.vendor \
+    vendor.qti.hardware.display.mapper@2.0.vendor \
+    vendor.qti.hardware.display.mapper@3.0.vendor \
+    vendor.qti.hardware.display.mapper@4.0.vendor \
     vendor.qti.hardware.memtrack-service
 
 # DRM
