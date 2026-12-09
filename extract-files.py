@@ -92,6 +92,8 @@ blob_fixups: blob_fixups_user_type = {
         .sig_replace('F3 03 00 AA 00 20 80 52 F5 03 06 AA', 'F3 03 00 AA 00 00 82 52 F5 03 06 AA')
         .sig_replace('D8 17 00 94 00 20 80 52 E6 17 00 94', 'D8 17 00 94 00 00 82 52 E6 17 00 94'),
     'vendor/lib64/libmot_chi_desktop_helper.so': blob_fixup()
+        # NOTE: Neoteric also added libgui_buffer_shim_vendor.so here; Lineage has no such shim
+        # (racer/sm8250-common patch the GraphicBuffer size instead), so only the size patches stay.
         .sig_replace('A8 59 00 94 00 20 80 D2 62 59 00 94', 'A8 59 00 94 00 00 82 D2 62 59 00 94')
         .sig_replace('D3 55 00 94 00 20 80 D2 8D 55 00 94', 'D3 55 00 94 00 00 82 D2 8D 55 00 94'),
     'vendor/lib64/libvidhance.so': blob_fixup()
