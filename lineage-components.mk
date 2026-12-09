@@ -14,6 +14,8 @@
 # configs that are NOT in this tree. Use vendor/qcom/opensource/power or add your own.
 
 # Audio
+# (sound_trigger.primary.kona removed: not defined in the 23.2 tree and not in burton's stock blob list)
+# audio.primary.kona is a soong_config template (audio.primary.%s) so it only exists once TARGET_BOARD_PLATFORM=kona.
 PRODUCT_PACKAGES += \
     audio.primary.kona \
     audio.r_submix.default \
