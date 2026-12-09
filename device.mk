@@ -95,8 +95,7 @@ PRODUCT_PACKAGES_DEBUG += \
 # Display
 BOARD_DISPLAY_HAL := hardware/qcom-caf/sm8250/display
 
-PRODUCT_PACKAGES += \
-    # display-product.mk is NOT inherited: it lists libdisplayconfig.vendor, which does not exist in
+# display-product.mk is NOT inherited: it lists libdisplayconfig.vendor, which does not exist in
 # LineageOS 23.2. This is the explicit list used by device/motorola/sm8250-common (lineage-23.2).
 PRODUCT_PACKAGES += \
     android.hardware.graphics.mapper@3.0-impl-qti-display \
@@ -108,7 +107,7 @@ PRODUCT_PACKAGES += \
     vendor.display.config@1.15.vendor \
     vendor.qti.hardware.display.allocator-service \
     vendor.qti.hardware.display.composer-service \
-  ss vendor.qti.hardware.display.config-V5-ndk \
+    vendor.qti.hardware.display.config-V5-ndk \
     vendor.qti.hardware.display.mapper@1.1.vendor \
     vendor.qti.hardware.display.mapper@2.0.vendor \
     vendor.qti.hardware.display.mapper@3.0.vendor \
@@ -169,7 +168,7 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     android.hardware.keymaster@4.1.vendor
 
-# Lights
+# Lights (Lineage's generic AIDL lights HAL; it scans panel0-backlight, which is burton's backlight node)
 PRODUCT_PACKAGES += \
     android.hardware.light-service.lineage
 
