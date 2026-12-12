@@ -1019,3 +1019,20 @@ vendor/lib64/libwvhidl.so
 vendor/etc/wifi/p2p_supplicant_overlay.conf
 vendor/etc/wifi/wpa_supplicant_overlay.conf
 vendor/etc/wifi/qca6390/WCNSS_qcom_cfg.ini:vendor/etc/wifi/WCNSS_qcom_cfg.ini
+
+# Qualcomm hardware init (stock init.qcom.rc imports init.target.rc) and helpers
+vendor/etc/init/hw/init.qcom.rc
+vendor/etc/init/hw/init.qti.ufs.rc
+vendor/bin/init.qcom.sh
+vendor/bin/init.class_main.sh
+vendor/bin/init.qcom.class_core.sh
+vendor/bin/init.qcom.early_boot.sh
+vendor/bin/init.qcom.post_boot.sh
+vendor/bin/init.crda.sh
+vendor/bin/init.qcom.sdio.sh
+vendor/bin/init.modem.thermal.sh
+vendor/bin/irsc_util
+vendor/bin/msm_irqbalance
+vendor/etc/msm_irqbalance.conf
+vendor/bin/power_off_alarm
+
