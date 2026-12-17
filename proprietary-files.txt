@@ -1036,3 +1036,5 @@ vendor/bin/msm_irqbalance
 vendor/etc/msm_irqbalance.conf
 vendor/bin/power_off_alarm
 
+# Qualcomm hardware init (stock init.qcom.rc imports init.target.rc) and helpers
+vendor/ueventd.rc:vendor/etc/ueventd.rc
