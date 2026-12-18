@@ -69,3 +69,9 @@ PRODUCT_SOONG_NAMESPACES += \
     vendor/qcom/opensource/commonsys-intf/display \
     vendor/qcom/opensource/dataservices \
     vendor/qcom/opensource/display
+
+# Power HAL (bring-up stub). Replace with a real libperfmgr/QTI power HAL later.
+# Without any AIDL IPower service, HintManagerService NPEs on SupportInfo.headroom
+# and system_server crash-loops.
+PRODUCT_PACKAGES += \
+    android.hardware.power-service.example
