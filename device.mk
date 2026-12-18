@@ -316,3 +316,8 @@ PRODUCT_COPY_FILES += \
     device/motorola/burton/configs/audio/mixer_paths.xml:$(TARGET_COPY_OUT_VENDOR)/etc/mixer_paths.xml \
     device/motorola/burton/configs/media/media_profiles_V1_0.xml:$(TARGET_COPY_OUT_ODM)/etc/media_profiles_V1_0.xml \
     device/motorola/burton/configs/media/media_profiles_vendor.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles_vendor.xml
+
+# Privapp allowlist for stock Motorola hotword enrollment apps (blobs in /product/priv-app).
+# Without it, PermissionService.onSystemReady throws and system_server crash-loops.
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/configs/permissions/privapp-permissions-motorola-hotword.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-motorola-hotword.xml
