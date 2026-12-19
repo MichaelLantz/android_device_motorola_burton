@@ -75,3 +75,12 @@ PRODUCT_SOONG_NAMESPACES += \
 # and system_server crash-loops.
 PRODUCT_PACKAGES += \
     android.hardware.power-service.example
+
+# USB Gadget HAL (vendor/qcom/opensource/usb/vendor_product.mk enables this for kona).
+# Without it usbd logs "Usb HAL not found", sys.usb.config stays "none", and adbd waits
+# forever for FUNCTIONFS_BIND.
+PRODUCT_PACKAGES += \
+    android.hardware.usb.gadget-service.qti \
+    usb_compositions.conf
+
+PRODUCT_VENDOR_PROPERTIES += vendor.usb.use_gadget_hal=1
