@@ -84,3 +84,12 @@ PRODUCT_PACKAGES += \
     usb_compositions.conf
 
 PRODUCT_VENDOR_PROPERTIES += vendor.usb.use_gadget_hal=1
+
+# USB gadget HAL maps "mtp" to ffs.mtp (UsbGadget.cpp:225), but init.qcom.usb.rc only
+# creates ffs.mtp/ffs.ptp + their FunctionFS mounts when use_ffs_mtp=1. Without it the
+# HAL's MTP setup fails and adbd never gets FUNCTIONFS_BIND.
+PRODUCT_VENDOR_PROPERTIES += vendor.usb.use_ffs_mtp=1
+
+# Same as vendor_product.mk for non-bengal targets. Avoids "UDC name not defined" when
+# the HAL starts before init.target.rc's action sets the property.
+PRODUCT_VENDOR_PROPERTIES += vendor.usb.controller=a600000.dwc3
