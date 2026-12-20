@@ -1038,6 +1038,3 @@ vendor/bin/power_off_alarm
 
 # Qualcomm hardware init (stock init.qcom.rc imports init.target.rc) and helpers
 vendor/ueventd.rc:vendor/etc/ueventd.rc
-
-#Goodix Finerprint HAL
-vendor/lib64/com.motorola.hardware.biometric.fingerprint@1.0.so
