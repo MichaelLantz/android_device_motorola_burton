@@ -321,3 +321,10 @@ PRODUCT_COPY_FILES += \
 # Without it, PermissionService.onSystemReady throws and system_server crash-loops.
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/configs/permissions/privapp-permissions-motorola-hotword.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-motorola-hotword.xml
+
+# USB feature declarations. Without android.hardware.usb.host/accessory, SystemServer never starts
+# UsbService, so nothing ever asks the USB gadget HAL for the adb function (adbd waits forever for
+# FUNCTIONFS_BIND) and Settings > Connected devices > USB crashes ("UsbManager is null").
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.usb.accessory.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.accessory.xml \
+    frameworks/native/data/etc/android.hardware.usb.host.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.host.xml
