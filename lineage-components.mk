@@ -93,8 +93,3 @@ PRODUCT_VENDOR_PROPERTIES += vendor.usb.use_ffs_mtp=1
 # Same as vendor_product.mk for non-bengal targets. Avoids "UDC name not defined" when
 # the HAL starts before init.target.rc's action sets the property.
 PRODUCT_VENDOR_PROPERTIES += vendor.usb.controller=a600000.dwc3
-
-# Fingerprint: libgf_hal.so (blob) links com.motorola.hardware.biometric.fingerprint@1.0.so, which
-# hardware/motorola builds from source. Nothing depends on it from vendor, so install the vendor variant.
-# Without it fingerprint.goodix.so fails dlopen, the HAL runs with a null device and crash-loops (SIGSEGV).
-PRODUCT_PACKAGES += com.motorola.hardware.biometric.fingerprint@1.0.vendor
