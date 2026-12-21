@@ -1,17 +1,20 @@
+# Bring-up logging. /metadata is only 10 MB, so keep ONE boot's logs and cap them.
 on post-fs
     mkdir /metadata/bringup 0770 root log
-    exec - root root -- /system/bin/sh -c "rm -rf /metadata/bringup/prev; mkdir /metadata/bringup/prev; mv /metadata/bringup/*.txt /metadata/bringup/prev/ 2>/dev/null; cp -r /sys/fs/pstore /metadata/bringup/prev/ 2>/dev/null; true"
+    exec - root root -- /system/bin/sh -c "rm -rf /metadata/bringup/*; true"
     start bringup_dmesg
     start bringup_logcat
 
-service bringup_dmesg /system/bin/sh -c "exec /system/bin/dmesg -w > /metadata/bringup/dmesg.txt"
+# First ~2 MB of the kernel log (init lines, early boot); the pstore console covers the rest.
+service bringup_dmesg /system/bin/sh -c "/system/bin/dmesg -w | /system/bin/head -c 2000000 > /metadata/bringup/dmesg.txt"
     user root
     group root log
     seclabel u:r:su:s0
     disabled
     oneshot
 
-service bringup_logcat /system/bin/logcat -b all -v threadtime -f /metadata/bringup/logcat.txt -r 8192 -n 4
+# Warnings and above everywhere, verbose for the USB/adb/MTP tags. Max about 5 MB on disk.
+service bringup_logcat /system/bin/logcat -b main,system,crash -v threadtime -f /metadata/bringup/logcat.txt -r 2560 -n 1 *:W android.hardware.usb.gadget-service.qti:V libusbconfigfs:V usbd:V adbd:V UsbFfs:V UsbDeviceManager:V UsbManager:V UsbService:V UsbPortManager:V UsbBackend:V UsbSettings:V MtpService:V MtpServer:V
     user root
     group root log
     seclabel u:r:su:s0
