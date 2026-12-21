@@ -188,7 +188,7 @@ PRODUCT_COPY_FILES += \
 
 # MotoActions
 PRODUCT_PACKAGES += \
-    MotoActions
+    MotoActionsBurton
 
 # Net
 PRODUCT_PACKAGES += \
