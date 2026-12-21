@@ -93,3 +93,6 @@ PRODUCT_VENDOR_PROPERTIES += vendor.usb.use_ffs_mtp=1
 # Same as vendor_product.mk for non-bengal targets. Avoids "UDC name not defined" when
 # the HAL starts before init.target.rc's action sets the property.
 PRODUCT_VENDOR_PROPERTIES += vendor.usb.controller=a600000.dwc3
+
+# fingerprint HAL links com.motorola.hardware.biometric.fingerprint@1.0, built in hardware/motorola
+PRODUCT_SOONG_NAMESPACES += hardware/motorola
