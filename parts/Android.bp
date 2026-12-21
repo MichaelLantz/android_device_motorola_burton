@@ -4,7 +4,7 @@
 //
 
 android_app {
-    name: "MotoActions",
+    name: "MotoActionsBurton",
     defaults: ["SettingsLibDefaults"],
 
     srcs: ["src/**/*.kt"],
