@@ -737,6 +737,7 @@ vendor/etc/public.libraries.txt
 
 # QMI
 vendor/bin/qmipriod
+vendor/bin/cnss-daemon
 vendor/bin/qrtr-ns
 vendor/etc/init/qmipriod.rc
 vendor/etc/init/qmipriod.debug.rc
