@@ -158,6 +158,7 @@ PRODUCT_PACKAGES += \
     fstab.qcom \
     init.qti.dcvs.sh \
     init.target.rc \
+    init.burton.wifi.rc \
     ueventd.motorola.rc
 
 PRODUCT_COPY_FILES += \
