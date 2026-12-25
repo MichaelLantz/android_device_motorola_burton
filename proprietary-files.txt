@@ -688,6 +688,7 @@ vendor/lib64/vendor.qti.hardware.data.latency@1.0.so
 
 # MDM
 vendor/bin/ks
+vendor/bin/init.mdm.sh
 vendor/bin/mdm_helper
 vendor/bin/mdm_helper_proxy
 vendor/lib64/libmdmimgload.so
